@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>出院後恢復期飲食指南</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Microsoft JhengHei', 'PingFang TC', sans-serif;
+            background: linear-gradient(135deg, #e0f7fa 0%, #e1f5fe 100%);
+            padding: 30px 15px;
+            line-height: 1.7;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.08);
+            overflow: hidden;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #66bb6a 0%, #4caf50 100%);
+            color: white;
+            padding: 35px 30px;
+            text-align: center;
+        }
+        
+        .header h1 {
+            font-size: 2em;
+            margin-bottom: 12px;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+        }
+        
+        .header .subtitle {
+            font-size: 0.95em;
+            opacity: 0.95;
+            margin-bottom: 8px;
+            line-height: 1.6;
+        }
+
+        .header .warmth {
+            font-size: 1.1em;
+            margin-top: 15px;
+            padding: 15px;
+            background: rgba(255,255,255,0.2);
+            border-radius: 10px;
+            font-weight: 500;
+        }
+        
+        .content {
+            padding: 35px 30px;
+        }
+        
+        .section {
+            margin-bottom: 35px;
+        }
+        
+        .section-title {
+            color: #4caf50;
+            font-size: 1.7em;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 3px solid #a5d6a7;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .core-principles {
+            background: linear-gradient(135deg, #fff9c4 0%, #fff59d 100%);
+            border-radius: 15px;
+            padding: 25px;
+            border: 2px solid #fdd835;
+            margin-bottom: 30px;
+        }
+
+        .core-principles h3 {
+            color: #f57c00;
+            font-size: 1.4em;
+            margin-bottom: 15px;
+        }
+
+        .core-principles ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .core-principles li {
+            padding: 10px 0;
+            padding-left: 30px;
+            position: relative;
+            font-size: 1.05em;
+            line-height: 1.7;
+        }
+
+        .core-principles li:before {
+            content: "★";
+            position: absolute;
+            left: 0;
+            color: #ff9800;
+            font-size: 1.3em;
+        }
+
+        .core-principles .safety-section {
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 2px dashed #ffb74d;
+        }
+
+        .menu-table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+            margin-top: 20px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+        .menu-table th {
+            background: linear-gradient(135deg, #81c784 0%, #66bb6a 100%);
+            color: white;
+            padding: 18px 15px;
+            text-align: center;
+            font-size: 1.1em;
+            font-weight: bold;
+        }
+
+        .menu-table td {
+            padding: 20px 15px;
+            border-bottom: 1px solid #e0e0e0;
+            vertical-align: top;
+            line-height: 1.8;
+        }
+
+        .menu-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .menu-table tr:nth-child(even) {
+            background: #f1f8e9;
+        }
+
+        .menu-table tr:nth-child(odd) {
+            background: white;
+        }
+
+        .day-cell {
+            font-weight: bold;
+            color: #558b2f;
+            font-size: 1.15em;
+            text-align: center;
+            background: linear-gradient(135deg, #c5e1a5 0%, #aed581 100%) !important;
+        }
+
+        .meal-cell {
+            font-size: 1.02em;
+            color: #424242;
+        }
+
+        .highlight-grain {
+            color: #e65100;
+            font-weight: 600;
+            background: #ffe0b2;
+            padding: 2px 6px;
+            border-radius: 4px;
+        }
+
+        .highlight-important {
+            color: #c62828;
+            font-weight: 700;
+            background: #ffcdd2;
+            padding: 2px 8px;
+            border-radius: 4px;
+        }
+
+        .daily-care {
+            background: linear-gradient(135deg, #e1f5fe 0%, #b3e5fc 100%);
+            border-radius: 15px;
+            padding: 25px;
+            border: 2px solid #4fc3f7;
+        }
+
+        .daily-care h3 {
+            color: #0277bd;
+            font-size: 1.3em;
+            margin-bottom: 15px;
+        }
+
+        .daily-care ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .daily-care li {
+            padding: 10px 0;
+            padding-left: 30px;
+            position: relative;
+            line-height: 1.8;
+            color: #424242;
+        }
+
+        .daily-care li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #0288d1;
+            font-weight: bold;
+            font-size: 1.3em;
+        }
+
+        .daily-care .sub-list {
+            margin-left: 20px;
+            margin-top: 8px;
+            font-size: 0.98em;
+        }
+
+        .forbidden-zone {
+            background: linear-gradient(135deg, #ffccbc 0%, #ffab91 100%);
+            border: 3px solid #ff5722;
+            border-radius: 15px;
+            padding: 30px;
+            margin: 25px 0;
+            box-shadow: 0 5px 15px rgba(255,87,34,0.2);
+        }
+
+        .forbidden-zone h3 {
+            color: #d84315;
+            font-size: 1.6em;
+            margin-bottom: 18px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-align: center;
+            justify-content: center;
+        }
+
+        .forbidden-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .forbidden-item {
+            background: rgba(255,255,255,0.7);
+            padding: 15px;
+            border-radius: 10px;
+            border-left: 4px solid #ff5722;
+        }
+
+        .forbidden-item h4 {
+            color: #d84315;
+            font-size: 1.1em;
+            margin-bottom: 10px;
+            font-weight: bold;
+        }
+
+        .forbidden-item ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .forbidden-item li {
+            padding: 6px 0;
+            padding-left: 25px;
+            position: relative;
+            color: #424242;
+        }
+
+        .forbidden-item li:before {
+            content: "✗";
+            position: absolute;
+            left: 0;
+            color: #e53935;
+            font-weight: bold;
+            font-size: 1.2em;
+        }
+
+        .emergency-box {
+            background: linear-gradient(135deg, #ef5350 0%, #f44336 100%);
+            color: white;
+            border-radius: 15px;
+            padding: 30px;
+            margin: 25px 0;
+            box-shadow: 0 5px 20px rgba(244,67,54,0.3);
+            border: 3px solid #c62828;
+        }
+
+        .emergency-box h3 {
+            font-size: 1.7em;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            justify-content: center;
+            text-align: center;
+        }
+
+        .emergency-box ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .emergency-box li {
+            padding: 12px 0;
+            padding-left: 40px;
+            position: relative;
+            font-size: 1.15em;
+            line-height: 1.8;
+            background: rgba(255,255,255,0.1);
+            margin: 8px 0;
+            border-radius: 8px;
+            padding: 15px 15px 15px 50px;
+        }
+
+        .emergency-box li:before {
+            content: "⚠";
+            position: absolute;
+            left: 15px;
+            font-size: 1.6em;
+        }
+
+        .note-section {
+            background: #e8f5e9;
+            border-left: 5px solid #66bb6a;
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 20px;
+            font-size: 0.95em;
+            color: #424242;
+            line-height: 1.8;
+        }
+
+        @media print {
+            body {
+                background: white;
+                padding: 0;
+            }
+            .container {
+                box-shadow: none;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .content {
+                padding: 20px 15px;
+            }
+            .header h1 {
+                font-size: 1.6em;
+            }
+            .section-title {
+                font-size: 1.4em;
+            }
+            .menu-table {
+                font-size: 0.9em;
+            }
+            .menu-table th, .menu-table td {
+                padding: 12px 8px;
+            }
+            .forbidden-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🏥 出院後恢復期飲食指南（通用版）</h1>
+            <div class="subtitle">
+                適用對象：65 歲男性｜敗血症康復期｜糖尿病｜曾低血壓<br>
+                目標：恢復體力、修補細胞、穩定血糖、保護心腎、預防二次感染
+            </div>
+            <div class="warmth">
+                您現在已經度過最危險的時期，身體正在慢慢恢復<br>
+                接下來的一個月，吃得對、作息穩定、心情放鬆，恢復會更快 💪
+            </div>
+        </div>
+        
+        <div class="content">
+            <div class="core-principles">
+                <h3>🌟 核心原則</h3>
+                <ul>
+                    <li><strong>蛋白質要吃足：</strong>肉、蛋、魚、豆腐</li>
+                    <li><strong>蔬菜纖維：</strong>每天兩份蔬菜墊胃，穩血糖</li>
+                    <li><strong>澱粉選好：</strong>半碗混合飯（白米＋糙米），血糖更穩</li>
+                </ul>
+                <div class="safety-section">
+                    <strong style="color: #d84315; font-size: 1.1em;">⚠️ 安全防線：</strong>
+                    <ul style="margin-top: 10px;">
+                        <li>嚴禁山泉水、生水</li>
+                        <li>嚴禁生魚片、生菜沙拉、半熟蛋</li>
+                        <li>不吃隔夜菜、剩飯</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="section">
+                <h2 class="section-title">🍴 一週飲食菜單</h2>
+                <div class="note-section">
+                    <strong>📌 重要提醒：</strong>每餐澱粉固定 0.5~0.8 碗，蛋白質與蔬菜充足<br>
+                    <strong>⚠️ 麵條選<span class="highlight-grain">全麥麵或蕎麥麵</span>，避免白麵條</strong>
+                </div>
+                
+                <table class="menu-table">
+                    <thead>
+                        <tr>
+                            <th style="width: 10%;">天數</th>
+                            <th style="width: 30%;">早餐（高蛋白基礎）</th>
+                            <th style="width: 30%;">午餐（蛋白＋蔬菜）</th>
+                            <th style="width: 30%;">晚餐（清淡修復）</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="day-cell">週一</td>
+                            <td class="meal-cell">無糖豆漿 + 水煮蛋 2 顆 + 全麥吐司</td>
+                            <td class="meal-cell">蔥油淋鱸魚 + <span class="highlight-grain">混合飯</span> + 兩份青菜</td>
+                            <td class="meal-cell">薑絲肉片湯麵（<span class="highlight-grain">全麥麵</span> + 大量白菜/木耳）</td>
+                        </tr>
+                        <tr>
+                            <td class="day-cell">週二</td>
+                            <td class="meal-cell">低脂牛奶 + 茶葉蛋 + 小地瓜 + 小黃瓜</td>
+                            <td class="meal-cell">滷雞腿（去皮） + <span class="highlight-grain">混合飯</span> + 花椰菜</td>
+                            <td class="meal-cell">番茄滑蛋 + 魚片 + <span class="highlight-grain">混合飯</span> + 蔬菜湯</td>
+                        </tr>
+                        <tr>
+                            <td class="day-cell">週三</td>
+                            <td class="meal-cell">鹹豆漿（加蛋/蝦米） + 燙肉片</td>
+                            <td class="meal-cell">蒜香乾煎豆腐 + 雞肉絲 + <span class="highlight-grain">混合飯</span> + 炒雙菇</td>
+                            <td class="meal-cell">蒸蛋（加香菇肉末） + 燙地瓜葉 + 蛤蜊湯 + <span class="highlight-grain">混合飯</span></td>
+                        </tr>
+                        <tr>
+                            <td class="day-cell">週四</td>
+                            <td class="meal-cell">燕麥牛奶（加核桃） + 荷包蛋</td>
+                            <td class="meal-cell">九層塔炒瘦肉 + <span class="highlight-grain">混合飯</span> + 兩份高麗菜</td>
+                            <td class="meal-cell">雞肉燉白菜（加豆腐/金針菇） + <span class="highlight-grain">混合飯</span></td>
+                        </tr>
+                        <tr>
+                            <td class="day-cell">週五</td>
+                            <td class="meal-cell">無糖優格 + 半顆蘋果 + 水煮蛋 2 顆</td>
+                            <td class="meal-cell">檸檬紙包魚 + <span class="highlight-grain">混合飯</span> + 兩份秋葵</td>
+                            <td class="meal-cell">絲瓜瘦肉蛋花麵（<span class="highlight-grain">全麥/蕎麥麵</span>，絲瓜多、麵少、蛋花多）</td>
+                        </tr>
+                        <tr>
+                            <td class="day-cell">週六</td>
+                            <td class="meal-cell">全麥吐司夾蛋 + 無糖豆漿</td>
+                            <td class="meal-cell">洋蔥黑胡椒牛肉 + <span class="highlight-grain">混合飯</span> + 兩份地瓜葉</td>
+                            <td class="meal-cell">鮮魚豆腐蔬菜鍋（不沾醬，多吃料，配半碗<span class="highlight-grain">全麥/蕎麥麵</span>）</td>
+                        </tr>
+                        <tr>
+                            <td class="day-cell">週日</td>
+                            <td class="meal-cell">豆漿 + 蒸蛋 + 全麥麵包 1 片</td>
+                            <td class="meal-cell">蒜泥白肉（瘦肉） + <span class="highlight-grain">混合飯</span> + 兩份菠菜</td>
+                            <td class="meal-cell">玉米排骨湯<br><span class="highlight-important">⚠️ 玉米是澱粉，這餐不配飯</span><br>可多加白蘿蔔或大白菜一起煮</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="section">
+                <h2 class="section-title">📋 日常照顧重點</h2>
+                <div class="daily-care">
+                    <ul>
+                        <li><strong>進食順序微觀區分：</strong>
+                            <div class="sub-list">
+                                • 胃口好時：先吃菜 → 再吃肉/魚 → 最後吃飯（穩血糖）<br>
+                                • 胃口差時：先吃肉蛋魚，確保蛋白質攝取，體力優先
+                            </div>
+                        </li>
+                        <li><strong>吃不飽的補位：</strong>如果還是餓，可多吃一顆水煮蛋或一小把毛豆（高蛋白、高纖維，血糖穩）</li>
+                        <li><strong>起床小技巧：</strong>先坐 1 分鐘，喝 100–200 ml 溫開水，再下床</li>
+                        <li><strong>飲水建議：</strong>少量多次喝水，不要一次猛灌，腎臟與心臟循環更安全</li>
+                        <li><strong>調味建議：</strong>多用薑、蒜、蔥、九層塔、檸檬，清淡不代表沒味道</li>
+                        <li><strong>水果建議：</strong>每天 1 份（拳頭大），下午吃比晚上吃好，不喝果汁</li>
+                        <li><strong>飽足小撇步：</strong>
+                            <div class="sub-list">
+                                1. 飯前先喝一碗清湯<br>
+                                2. 炒菜時可加少量優質油（橄欖油、苦茶油）<br>
+                                3. 青菜可無限加量，蛋白質優先吃完
+                            </div>
+                        </li>
+                        <li><strong>每日檢查：</strong>早晚量血糖、血壓，檢查腳底傷口及紅腫情況，紀錄身體變化</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="forbidden-zone">
+                <h3>🚫 禁忌區（紅燈警報）</h3>
+                <div class="forbidden-grid">
+                    <div class="forbidden-item">
+                        <h4>💧 水與生食</h4>
+                        <ul>
+                            <li>山泉水、生水</li>
+                            <li>生魚片</li>
+                            <li>生菜沙拉</li>
+                            <li>半熟蛋</li>
+                        </ul>
+                    </div>
+                    <div class="forbidden-item">
+                        <h4>📈 升糖陷阱</h4>
+                        <ul>
+                            <li>稀飯</li>
+                            <li>麵線</li>
+                            <li>肉羹勾芡</li>
+                            <li>米糕、油飯、甜食</li>
+                        </ul>
+                    </div>
+                    <div class="forbidden-item">
+                        <h4>💔 心腎負擔</h4>
+                        <ul>
+                            <li>罐頭</li>
+                            <li>加工肉品（香腸、貢丸）</li>
+                            <li>酒精</li>
+                            <li>含糖手搖飲</li>
+                        </ul>
+                    </div>
+                    <div class="forbidden-item">
+                        <h4>🦠 感染風險</h4>
+                        <ul>
+                            <li>隔夜菜</li>
+                            <li>剩飯</li>
+                            <li>放超過 2 小時的食物</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="emergency-box">
+                <h3>🚨 緊急回診警訊</h3>
+                <ul>
+                    <li>發燒 (>38°C) 或畏寒</li>
+                    <li>精神改變（呆滯、講話怪、叫不醒）</li>
+                    <li>呼吸急促</li>
+                    <li>循環異常（尿量少、冷汗、血壓驟降）</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
